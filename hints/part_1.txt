@@ -1,0 +1,5 @@
+Olive lives in the park, and there is a breakfast for her on Thursday. Prove both with a query on the tables animals and meals. Then you know that the data is there, and that she gets lost later.
+---
+Run the query from feeding.py in trace.sql, each time with one table fewer. If you take a table out, take its column out of the SELECT line too. After which change is Olive back?
+---
+Look at Olive's row in the table animals, field by field. One field is empty. A JOIN keeps only the rows that find a partner in the other table. Now find every animal with that empty field, with IS NULL. Keep only those that live here, and count the meals of each one in a week.

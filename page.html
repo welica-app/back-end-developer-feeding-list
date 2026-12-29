@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Breakfast list</title>
+<style>
+body { font: 18px/1.5 sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; color: #23322a; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid #cfd8d1; }
+select { font: inherit; }
+</style>
+</head>
+<body>
+<h1>Breakfast at seven</h1>
+<label>Day <select id="day"></select></label>
+<p id="message"></p>
+<table>
+<thead><tr><th>Animal</th><th>Kind</th><th>Food</th><th>Grams</th><th>Keeper</th></tr></thead>
+<tbody id="lines"></tbody>
+</table>
+<script>
+const COLUMNS = ["animal", "kind", "food", "grams", "keeper"];
+const day = document.getElementById("day");
+const message = document.getElementById("message");
+const table = document.getElementById("lines");
+
+// Ask the server for the list of one day, and show what comes back.
+async function showList() {
+  table.replaceChildren();
+  let reply;
+  try {
+    reply = await fetch("/api/list?day=" + day.value);
+  } catch (problem) {
+    message.textContent = "The server does not answer. Start it with: python3 run.py page";
+    return;
+  }
+  const body = await reply.json();
+  if (!reply.ok) {
+    message.textContent = body.error;
+    return;
+  }
+  message.textContent = body.lines.length + " animals get breakfast.";
+  for (const line of body.lines) {
+    addRow(line);
+  }
+}
+
+// Add one line of the reply to the table. An unknown value is shown as a question mark.
+function addRow(line) {
+  const row = table.insertRow();
+  for (const column of COLUMNS) {
+    row.insertCell().textContent = line[column] ?? "?";
+  }
+}
+
+for (const name of ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]) {
+  day.add(new Option(name));
+}
+day.value = "Thu";
+day.addEventListener("change", showList);
+showList();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Look at each add_animal in test_old.py. What do all these animals have?
+---
+test_help.py says how to leave a field empty. Give an animal in your test the same empty field as Olive. Then look in RULES.md for what the list should show in that field.
+---
+A plain JOIN drops a row that finds no partner. A LEFT JOIN keeps every row of the tables before it, and leaves the fields of the new table empty. An example from a library: SELECT b.title, r.name FROM books b LEFT JOIN readers r ON r.id = b.reader_id shows every book, also a book that nobody has borrowed. Which JOIN in your query needs this? In a test, self.column("Thu", "keeper") gives you the keeper of each animal.
